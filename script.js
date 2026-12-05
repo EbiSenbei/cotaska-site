@@ -29,6 +29,7 @@ document.querySelectorAll('.reveal').forEach((item) => observer ? observer.obser
 const latestVersion = document.querySelector('#latest-version');
 const downloadInstaller = document.querySelector('#download-installer');
 const downloadStatus = document.querySelector('#download-status');
+const verifiedInstaller = document.querySelector('#verified-installer');
 if (latestVersion) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -44,6 +45,10 @@ if (latestVersion) {
       const url = new URL(installer.browser_download_url);
       if (url.origin !== 'https://github.com' || !url.pathname.startsWith('/EbiSenbei/cotaska-site/releases/download/')) throw new Error('Unexpected download source');
       latestVersion.textContent = release.tag_name;
+      if (verifiedInstaller) {
+        verifiedInstaller.querySelector('code').textContent = installer.name;
+        verifiedInstaller.hidden = false;
+      }
       if (downloadInstaller) {
         downloadInstaller.href = url.href;
         downloadInstaller.textContent = `${release.tag_name} インストーラーをダウンロード ↓`;
