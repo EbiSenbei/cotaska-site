@@ -51,9 +51,9 @@ if (latestVersion) {
       }
       if (downloadInstaller) {
         downloadInstaller.href = url.href;
-        downloadInstaller.textContent = `${release.tag_name} インストーラーをダウンロード ↓`;
+        downloadInstaller.textContent = `${release.tag_name} をダウンロード`;
       }
-      if (downloadStatus) downloadStatus.textContent = `${installer.name} / ${Math.round(installer.size / 1024 / 1024)} MB。取得後はインストールし、専用の空フォルダに新しいプロジェクトを作成してください。`;
+      if (downloadStatus) downloadStatus.textContent = `${Math.round(installer.size / 1024 / 1024)} MB`;
     })
     .catch(() => {
       latestVersion.textContent = '公式リリースで確認';
